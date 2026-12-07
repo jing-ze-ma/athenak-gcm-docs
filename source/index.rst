@@ -44,6 +44,7 @@ with this one.
    :maxdepth: 1
 
    runs
+   hydro_runs
    planets
    kelt20b
 

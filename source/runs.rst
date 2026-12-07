@@ -6,12 +6,12 @@ WASP-178b, WASP-189b and KELT-20b (two masses). Each planet first runs as hydrod
 equilibrium column until the winds have spun up. MHD runs then restart from a hydro state with a dipole field of
 1 to 100 G. This page lists the meshes, keys, run lengths and costs, and shows how the runs relax. The KELT-20b
 runs are compared with observations on :doc:`kelt20b`. Every planet's parameters and the complete deck of each
-run are on :doc:`planets`.
+run are on :doc:`planets`; maps of every hydro run are on :doc:`hydro_runs`.
 
 The MHD runs use binary c3ee3a77c on NVIDIA A100 GPUs, or the same code built for AMD MI300A at e74a3239c (that
 build differs from c3ee3a77c only in two comment and line wraps). The hydro spin-ups of WASP-76b, TOI-1518b,
-WASP-178b and WASP-189b started with earlier commits of the same branch (4f6a6ba60, then f2942004e). Their
-commit messages describe speed changes only. That these builds give the same physics as c3ee3a77c was not
+WASP-178b, WASP-189b and TOI-2109b ran on commit 4f6a6ba60 of the same branch up to their last dumps (the
+newest segment command lines). Its commit messages describe speed changes only. That these builds give the same physics as c3ee3a77c was not
 checked **(unverified)**. Continuing a run on the other GPU type is not bitwise, because the compiler, FMA
 contraction and reduction order differ. The run is still the same physics.
 
@@ -296,10 +296,10 @@ E\ :sub:`K` changed by -1.0 (WASP-76b 30 G), 0.0 (TOI-1518b 20 G), +0.9 (WASP-17
    B\ :sub:`r` and the eastward component B\ :sub:`phi` of the MHD run. Longitude 0 is the substellar point. East
    is the direction of rotation. T and p come from the run's 1x EOS table. Each column is interpolated linearly in
    log p to the level, then regridded to 1 degree. The wind and B\ :sub:`phi` use the dump's two tangential
-   components on the local unit tangent vectors, as the transit pipeline of :doc:`kelt20b` does. The field brakes
+   components on the local unit tangent vectors, as the transit pipeline of :doc:`kelt20b` does; B\ :sub:`phi` uses
+   the orthonormal cell-centred field triple. The field brakes
    the day-to-night flow: the peak wind at this level drops from 11.4 to 8.7 km/s, most of the flow becomes weak,
-   and the nightside cools from about 1100 K to below 900 K. The straight edges near longitude +-150 degrees in the
-   B\ :sub:`phi` map were not examined.
+   and the nightside cools from about 1100 K to below 900 K.
 
 Cost
 ----
