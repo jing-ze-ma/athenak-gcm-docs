@@ -5,7 +5,8 @@ The problem generator ``deep_hot_jupiter_rt`` has been run for five ultra-hot Ju
 WASP-178b, WASP-189b and KELT-20b (two masses). Each planet first runs as hydrodynamics from a radiative-convective
 equilibrium column until the winds have spun up. MHD runs then restart from a hydro state with a dipole field of
 1 to 100 G. This page lists the meshes, keys, run lengths and costs, and shows how the runs relax. The KELT-20b
-runs are compared with observations on :doc:`kelt20b`.
+runs are compared with observations on :doc:`kelt20b`. Every planet's parameters and the complete deck of each
+run are on :doc:`planets`.
 
 The MHD runs use binary c3ee3a77c on NVIDIA A100 GPUs, or the same code built for AMD MI300A at e74a3239c (that
 build differs from c3ee3a77c only in two comment and line wraps). The hydro spin-ups of WASP-76b, TOI-1518b,

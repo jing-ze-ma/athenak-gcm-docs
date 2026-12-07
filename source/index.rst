@@ -44,6 +44,7 @@ with this one.
    :maxdepth: 1
 
    runs
+   planets
    kelt20b
 
 .. toctree::
