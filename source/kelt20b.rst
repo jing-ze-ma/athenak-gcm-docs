@@ -5,7 +5,8 @@ De Lia et al. (2026, arXiv:2612.05441) observed one transit of the ultra-hot Jup
 measured the velocity shift v\ :sub:`sys` of seven neutral-species signals (their Table 1). The shifts span about
 6 km/s. The weak Fe I lines and V I are blue-shifted by about 6 km/s, and Mg I and the strong Fe I lines sit near
 rest. This page compares those shifts with synthetic MAROON-X transits computed from the 3-D runs of
-:doc:`runs` (parameters and decks: :doc:`planets`).
+:doc:`runs` (parameters and decks: :doc:`planets`; post-processing:
+:doc:`prt_postprocessing`).
 
 The comparison uses only the measured shifts. The probed pressures that the paper infers for each species are not
 used here, and neither is the wind-vs-pressure profile built from them.
@@ -339,7 +340,7 @@ Caveats
 - One dump per run and time. The model maps have no noise, no Rossiter-McLaughlin residual and no telluric
   residual.
 - K\ :sub:`p` is fitted in the 2-D Gaussian; the paper fits K\ :sub:`p` per species. The model K\ :sub:`p` lies at
-  162 to 168 km/s **(unverified)** and the observed at 145 to 172 km/s.
+  162 to 168 km/s (163 to 167 km/s refitted for the hydro, MHD and t5a2 maps on :doc:`prt_postprocessing`) and the observed at 145 to 172 km/s.
 - Chemistry: Saha neutral fractions with the run's electron density, local condensation, solar abundances, the
   cut above 10\ :sup:`-6` bar, Kurucz lines only, no photoionisation, no non-LTE. The templates are static
   isothermal (2250 K).

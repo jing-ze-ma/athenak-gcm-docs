@@ -46,6 +46,7 @@ with this one.
    runs
    hydro_runs
    planets
+   prt_postprocessing
    kelt20b
 
 .. toctree::
