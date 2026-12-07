@@ -11,6 +11,9 @@ Written by Jing-Ze Ma with Claude Opus 5.5. Layout, theme and style follow
 athenak-vet-docs, itself modelled on the
 [IAS AthenaK documentation](https://github.com/IAS-Astrophysics/athenak-docs).
 
+The published site is hosted on GitHub Pages:
+<https://jing-ze-ma.github.io/athenak-gcm-docs/>.
+
 ## Building locally
 
 ```bash
