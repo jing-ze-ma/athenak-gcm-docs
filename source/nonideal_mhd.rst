@@ -87,9 +87,11 @@ Ambipolar diffusivity
   (:src:`resistivity.cpp:270-278 <src/diffusion/resistivity.cpp#L270-L278>`). Where
   :math:`x_e = 0` the coefficient is set to 1e300 so that the cap, not a division by zero,
   decides.
-- **Default.** On a fresh start, ``ambipolar = eos`` is switched on when
+- **Default.** At c3ee3a77c, on a fresh start, ``ambipolar = eos`` is switched on when
   ``ohmic_resistivity = eos`` and the advected :math:`x_e` tracer (below) is on
-  (:src:`mhd.cpp:86-99 <src/mhd/mhd.cpp#L86-L99>`). The production keys have it on.
+  (:src:`mhd.cpp:86-99 <src/mhd/mhd.cpp#L86-L99>`); the choice is written to the start-up
+  "defaults" log only. The production decks name ``ambipolar = eos`` explicitly. See
+  :ref:`ohmeos-1207` for the change that makes these keys explicit.
 
 .. figure:: figures/nonideal_mhd/eta_of_T.png
    :alt: eta_O and eta_A against T
@@ -115,8 +117,8 @@ Two sources, chosen by ``<mhd>/xe_tracer``:
   (:src:`eos_table.hpp:695-708 <src/eos/eos_table.hpp#L695-L708>`). An ideal-gas run can
   have the same table built for :math:`x_e` alone; its thermodynamics stay ideal
   (:src:`eos.cpp:611-664 <src/eos/eos.cpp#L611-L664>`).
-- **Advected tracer** (``xe_tracer = true``, the fresh-start default with an ``eos``
-  resistivity and the production setting; :src:`mhd.cpp:71-85 <src/mhd/mhd.cpp#L71-L85>`).
+- **Advected tracer** (``xe_tracer = true``, at c3ee3a77c the fresh-start default with an
+  ``eos`` resistivity, and the production setting, named in the decks; :src:`mhd.cpp:71-85 <src/mhd/mhd.cpp#L71-L85>`).
   One passive scalar carries :math:`y = n_e/n_H` (electrons per H nucleus, so that
   :math:`\rho y` is conserved by advection). Once per cycle, operator split, :math:`n_e`
   relaxes towards the Saha value :math:`n_{eq} = x_{eq} n_{tot}` by radiative recombination,
@@ -292,3 +294,30 @@ Keys
 +--------------------------+-------------------------------+------------------------------------------+
 | ``valfven_noinfall_fac`` | 4                             | no infall in floor-dominated cells       |
 +--------------------------+-------------------------------+------------------------------------------+
+
+
+.. _ohmeos-1207:
+
+Explicit keys (ohmeos-1207)
+---------------------------
+
+Commit ``e8c9507bf`` (branch ``dhj-ohmeos-explicit-1207``, on top of c3ee3a77c; local, not yet
+on GitHub) removes the implicit switch-on described above:
+
+- On a **fresh start**, a run with ``ohmic_resistivity = eos`` (or ``ambipolar = eos``) and an
+  EOS that carries :math:`x_e` stops with a FATAL error that names the missing keys unless
+  ``<mhd>/xe_tracer`` and, with ``ohmic_resistivity = eos`` and the tracer on,
+  ``<mhd>/ambipolar`` are given (``xe_tracer = true`` and ``ambipolar = eos`` as in the
+  production decks, or ``false`` / ``none``).
+- On a **restart** nothing changes: the keys stored in the restart file are used; a file
+  without them keeps the earlier rule and the run prints one ``NOTE: restart without ...``
+  line saying what was applied.
+- The decks of the repository that relied on the default now name the values it gave; the
+  test deck ``mhd_eos_electrons`` names ``xe_tracer = false``, ``ambipolar = none``, so its
+  ``eos`` runs are Ohmic only, like its constant-:math:`\eta` runs (:doc:`tests_eos`).
+
+Gate: the EOS and MHD regression tests of the repository pass (``mhd_eos_electrons``,
+``mhd_general_eos``, ``mhd_general_eos_table``, ``hydro_general_eos``,
+``hydro_general_eos_table``, ``xe_tracer``); the ambipolar Alfvén-wave runs and a 3-cycle
+restart of the KELT-20b MHD 100 G production restart file give dumps and restart files
+identical bit for bit to those of c3ee3a77c.

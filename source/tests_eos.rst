@@ -58,8 +58,10 @@ Runs: ``ohmic_resistivity = eos`` reading the table directly (deck copy with
 [M/H] = 0, 0.5, 1; ``ohmic_resistivity = constant`` at the predicted
 :math:`\eta_O = 2.567\times10^{11}` cm\ :sup:`2` s\ :sup:`-1`; the ideal gas with the table
 built for :math:`x_e` alone (``eos = ideal``, :math:`R_{gas}` chosen for the same 1985 K);
-:math:`\eta = 0`; and the unmodified deck, which on a fresh start also switches on the
-:math:`x_e` tracer and ``ambipolar = eos`` (:doc:`nonideal_mhd`).
+:math:`\eta = 0`; and the deck as it is at c3ee3a77c, which on a fresh start also switches
+on the :math:`x_e` tracer and ``ambipolar = eos`` (:doc:`nonideal_mhd`). With commit
+``e8c9507bf`` (:ref:`ohmeos-1207`) the deck names ``xe_tracer = false`` and
+``ambipolar = none``, so the repository test compares Ohmic-only runs with each other.
 
 .. figure:: figures/tests_eos/xe_through_fluid.png
    :alt: x_e through the fluid
