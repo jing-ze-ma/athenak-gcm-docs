@@ -7,14 +7,19 @@ checks the 3-D part of fe3d: the slant rays through the terminator, the per-cell
 rotation, the phase-resolved exposures with the stellar disc, and the split into morning and evening limbs.
 Both codes get the *same* per-cell opacity, so any difference comes from the 3-D transport alone.
 
-**Answer.** fe3d's 3-D transport agrees with the independent public code gCMCRT.
+**Answer.** fe3d's 3-D transport agrees with the independent public code gCMCRT, on the KELT-20b hydro dump
+(130 rotations) and on the MHD 100 G dump (106 rotations).
 
-- The K\ :sub:`p`-marginalised v\ :sub:`sys` differs by **-0.04 to +0.02 km/s** (gCMCRT - fe3d) for Fe (all,
-  strong, weak), V, Mg, Ca and Cr (all, strong).
-- The De Lia+26 1-sigma errors are 0.37-2.8 km/s, so the difference is at most **0.12 sigma** for every species
-  (largest: Mg, 0.043 km/s against 0.37 km/s). It is 10-100 times below the model-observation gaps of
-  :doc:`kelt20b`.
-- Cr weak has no CCF peak in either code within the spectral windows used (see the table).
+- **Hydro.** The K\ :sub:`p`-marginalised v\ :sub:`sys` differs by **-0.036 to +0.021 km/s** (gCMCRT - fe3d) for
+  Fe (all, strong, weak), V, Mg, Ca and Cr (all, strong). That is at most **0.10 sigma** of the De Lia+26 1-sigma
+  errors (0.37-2.8 km/s); the largest is Mg, 0.036 km/s against 0.37 km/s. It is 10-100 times below the
+  model-observation gaps of :doc:`kelt20b`.
+- **MHD 100 G.** The differences are -0.034 to +0.031 km/s, at most **0.06 sigma**.
+- **Weak subsets.** Cr weak (hydro), and Fe weak and Cr weak (MHD), have no CCF peak in either code within the
+  spectral windows used (see the tables).
+- **fe3d fix.** The comparison found one artefact in fe3d, the line-wing window. It is now fixed (see
+  :ref:`gcmcrt-wingfix`) and the tables use the fixed fe3d. The fix moves the production v\ :sub:`sys` by less than
+  0.01 km/s, so the KELT-20b RV table and Fig. 8 analogue are unchanged.
 
 The reference code
 ------------------
@@ -92,10 +97,10 @@ Validation of the setup
 - **Monte Carlo noise.** A second packet seed moves the difference by 0.006-0.008 km/s (Fe window). Strong-line
   amplitudes gCMCRT/fe3d are 0.994-1.002 per phase.
 
-Per-species result
-------------------
+Per-species result: hydro
+-------------------------
 
-KELT-20b hydro, 130 rotations, pRT 2250 K templates, windows only. The sigma column gives
+KELT-20b hydro, 130 rotations, pRT 2250 K templates, windows only, fixed fe3d. The sigma column gives
 \|gCMCRT - fe3d\| / sigma(De Lia+26 Table 1), with the 1-sigma error in brackets.
 
 .. list-table::
@@ -113,33 +118,33 @@ KELT-20b hydro, 130 rotations, pRT 2250 K templates, windows only. The sigma col
      - <K\ :sub:`p`> fe3d / gCMCRT
      - line depth G/F
    * - Fe (all)
-     - -8.04
-     - -8.352
+     - -8.05
+     - -8.353
      - -8.380
-     - **-0.029**
+     - **-0.027**
      - -
-     - -6.838 / -6.864
-     - -9.683 / -9.703
+     - -6.842 / -6.864
+     - -9.685 / -9.703
      - 164.4 / 164.6
      - 1.000
    * - Fe strong
      - -8.27
-     - -8.445
+     - -8.446
      - -8.475
-     - **-0.030**
+     - **-0.029**
      - 0.05 (0.60)
-     - -6.951 / -6.979
+     - -6.952 / -6.979
      - -9.803 / -9.823
      - 164.5 / 164.6
      - 1.000
    * - Fe weak
      - -7.54
-     - -7.768
+     - -7.772
      - -7.751
-     - **+0.018**
-     - 0.04 (0.46)
-     - -6.077 / -6.086
-     - -9.066 / -9.079
+     - **+0.021**
+     - 0.05 (0.46)
+     - -6.074 / -6.086
+     - -9.075 / -9.079
      - 164.3 / 164.5
      - 1.000
    * - V
@@ -149,38 +154,38 @@ KELT-20b hydro, 130 rotations, pRT 2250 K templates, windows only. The sigma col
      - **-0.002**
      - 0.004 (0.54)
      - -5.918 / -5.930
-     - -9.205 / -9.197
-     - 163.3 / 163.3
+     - -9.207 / -9.197
+     - 163.2 / 163.3
      - 0.994
    * - Mg
-     - -8.26
-     - -8.334
+     - -8.27
+     - -8.340
      - -8.376
-     - **-0.043**
-     - 0.12 (0.37)
-     - -6.839 / -6.873
-     - -9.734 / -9.769
+     - **-0.036**
+     - 0.10 (0.37)
+     - -6.841 / -6.873
+     - -9.744 / -9.769
      - 164.9 / 165.0
      - 1.002
    * - Ca
      - -7.43
-     - -7.446
+     - -7.448
      - -7.456
-     - **-0.010**
+     - **-0.008**
      - 0.01 (0.94)
      - -5.635 / -5.652
-     - -9.045 / -9.044
+     - -9.047 / -9.044
      - 162.9 / 163.0
      - 0.996
    * - Cr (all)
      - -7.89
-     - -8.545
+     - -8.549
      - -8.573
-     - **-0.028**
+     - **-0.023**
      - -
-     - -7.085 / -7.095
-     - -9.943 / -9.969
-     - 164.8 / 164.7
+     - -7.081 / -7.095
+     - -9.951 / -9.969
+     - 164.6 / 164.7
      - 1.000
    * - Cr strong
      - -8.12
@@ -210,7 +215,8 @@ Notes on the table:
 - **Limbs.** Morning and evening agree to 0.01-0.04 km/s. The evening-minus-morning asymmetry is -2.8 to
   -3.4 km/s in both codes, the same to 0.03 km/s.
 - **K**\ :sub:`p`. <K\ :sub:`p`> agrees to 0.2 km/s.
-- **Line shapes.** The rms of the spectrum difference is 0.2-0.5 % of the line peak.
+- **Line shapes.** With the fixed fe3d the rms of the spectrum difference is 0.1 % of the line peak (0.2-0.5 %
+  before the fix).
 
 .. figure:: figures/fe3d_vs_gcmcrt/dvsys.png
    :alt: v_sys gCMCRT minus fe3d per species for both limbs, morning and evening
@@ -241,8 +247,192 @@ Notes on the table:
    :width: 100%
 
    Mid-transit excess transit depth around the strongest window line of each species, fe3d and gCMCRT, and
-   their difference. Strong-line depths agree to 0.994-1.002. A small step at +-45 km/s from a strong line is
-   fe3d's fixed wing window (see Caveats).
+   their difference (fixed fe3d). Strong-line depths agree to 0.994-1.002; the difference has no steps at
+   +-45 km/s from the line centres (:ref:`gcmcrt-wingfix`).
+
+Per-species result: MHD 100 G
+-----------------------------
+
+The same comparison on the KELT-20b 1.0 M\ :sub:`J` MHD 100 G dump 00197 (106 rotations, about 6 MHD rotations
+after the field was switched on). It uses the same windows, the 29 phases and the common-random-number packets, with
+the fixed fe3d on both sides. The gCMCRT grid has 87 layers.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 11 9 9 9 10 11 14 14 11 8
+
+   * - species
+     - fe3d full range [km/s]
+     - fe3d windows
+     - gCMCRT windows
+     - **gCMCRT - fe3d**
+     - / sigma (sigma)
+     - morning fe3d / gCMCRT
+     - evening fe3d / gCMCRT
+     - <K\ :sub:`p`> fe3d / gCMCRT
+     - line depth G/F
+   * - Fe (all)
+     - -0.64
+     - -0.391
+     - -0.405
+     - **-0.013**
+     - -
+     - +1.005 / +1.010
+     - -1.712 / -1.724
+     - 167.0 / 167.1
+     - 1.014
+   * - Fe strong
+     - -0.49
+     - -0.336
+     - -0.348
+     - **-0.012**
+     - 0.02 (0.60)
+     - +1.076 / +1.081
+     - -1.673 / -1.684
+     - 167.0 / 167.1
+     - 1.014
+   * - Fe weak
+     - -1.11
+     - no peak
+     - no peak
+     - -
+     - (0.46)
+     -
+     -
+     -
+     -
+   * - V
+     - -1.68
+     - -1.132
+     - -1.101
+     - **+0.031**
+     - 0.06 (0.54)
+     - +0.089 / +0.150
+     - -2.350 / -2.335
+     - 167.6 / 168.3
+     - 1.026
+   * - Mg
+     - -0.35
+     - -0.315
+     - -0.324
+     - **-0.008**
+     - 0.02 (0.37)
+     - +1.112 / +1.116
+     - -1.666 / -1.671
+     - 167.0 / 167.1
+     - 1.012
+   * - Ca
+     - -1.46
+     - -1.391
+     - -1.425
+     - **-0.034**
+     - 0.04 (0.94)
+     - -0.178 / -0.175
+     - -2.586 / -2.640
+     - 166.1 / 166.2
+     - 0.996
+   * - Cr (all)
+     - -0.93
+     - -0.358
+     - -0.366
+     - **-0.008**
+     - -
+     - +1.013 / +1.017
+     - -1.671 / -1.679
+     - 167.6 / 167.7
+     - 1.018
+   * - Cr strong
+     - -0.80
+     - -0.378
+     - -0.386
+     - **-0.008**
+     - 0.003 (2.8)
+     - +1.007 / +1.012
+     - -1.682 / -1.690
+     - 167.5 / 167.7
+     - 1.018
+   * - Cr weak
+     - -1.66
+     - no peak
+     - no peak
+     - -
+     - (1.91)
+     -
+     -
+     -
+     -
+
+Notes on the table:
+
+- **v**\ :sub:`sys`. The differences are -0.034 to +0.031 km/s, at most 0.06 sigma of De Lia+26.
+- **Limbs.** Morning and evening agree to 0.06 km/s or better; the largest differences are V morning +0.06 and
+  Ca evening -0.05 km/s. The evening-minus-morning asymmetry is -2.4 to -2.8 km/s in both codes.
+- **K**\ :sub:`p`. <K\ :sub:`p`> agrees to 0.2 km/s, except V at 0.7 km/s.
+- **Fe weak and Cr weak.** Neither code finds a CCF peak in the windows; both give spurious maxima at +27 and
+  +28 km/s. The windows were chosen on the hydro dump and hold little weak-line information, and the MHD weak lines
+  are weaker. This is not a code difference.
+- **Open point: line depths.** gCMCRT's lines are 1-3 % deeper than fe3d's on the MHD dump, against 0.6 % or better
+  on the hydro dump. The cause was not tested. Candidates are the 3-degree latitude-longitude regrid and gCMCRT's
+  piecewise-constant cells, which may matter more for the sharper structure of the MHD atmosphere. The
+  v\ :sub:`sys` agreement above is not affected at the quoted level.
+
+.. figure:: figures/fe3d_vs_gcmcrt_mhd/dvsys.png
+   :alt: v_sys gCMCRT minus fe3d per species, MHD 100 G
+   :width: 100%
+
+   v\ :sub:`sys`\ (gCMCRT) - v\ :sub:`sys`\ (fe3d) per species and subset, both limbs, morning and evening. KELT-20b
+   MHD 100 G, 106 rotations, spectral windows, production pRT templates, fixed fe3d.
+
+.. figure:: figures/fe3d_vs_gcmcrt_mhd/ccf_vs_phase.png
+   :alt: per-exposure CCF centre against phase, MHD 100 G
+   :width: 100%
+
+   CCF centre of each of the 29 exposures against orbital phase, fe3d (lines) and gCMCRT (dots), and the
+   difference (bottom row). KELT-20b MHD 100 G, 106 rotations.
+
+.. figure:: figures/fe3d_vs_gcmcrt_mhd/kpvsys_Fe.png
+   :alt: Fe Kp-vsys maps, MHD 100 G
+   :width: 100%
+
+   Fe K\ :sub:`p`-v\ :sub:`sys` maps, fe3d, gCMCRT and the difference. KELT-20b MHD 100 G, 106 rotations.
+
+.. figure:: figures/fe3d_vs_gcmcrt_mhd/spec_mid.png
+   :alt: mid-transit excess spectra, MHD 100 G
+   :width: 100%
+
+   Mid-transit excess transit depth around the strongest window line of each species, fe3d and gCMCRT, and
+   their difference. KELT-20b MHD 100 G, 106 rotations. gCMCRT's lines are 1-3 % deeper here.
+
+.. _gcmcrt-wingfix:
+
+The fe3d wing-window fix
+------------------------
+
+**The artefact.** fe3d computed each line's Lorentz wings inside a fixed window of +-45 km/s (+-150 pixels) around
+the *rest-frame* line centre, and only the profile inside the window was Doppler-shifted. This left a step of about
+5 % of a strong line's peak at +-45 km/s, which gCMCRT, with its per-cell shifted opacity, does not have.
+
+**The fix.**
+
+- The velocity grid is now +-320 pixels.
+- The Lorentz wings are cut at +-45 km/s (+-150 pixels) around the *Doppler-shifted* line centre, in both the CPU
+  and the GPU code. At v = 0 the result is identical to before.
+- The gCMCRT input uses the same cut per cell.
+
+**Effect.**
+
+- The steps are gone, and the rms of the gCMCRT - fe3d spectrum difference drops from 0.2-0.5 % to 0.1 % of the
+  line peak.
+- The production v\ :sub:`sys` (pRT templates, K\ :sub:`p`-marginalised, full 480-930 nm range) moves by less
+  than 0.01 km/s for every species:
+
+  - hydro 130 rotations: at most 0.005 km/s, except Cr weak -0.0075 km/s;
+  - MHD 106 rotations: at most 0.0007 km/s, except Cr weak -0.0036 km/s.
+
+  The KELT-20b RV table and the Fig. 8 analogue on :doc:`kelt20b` were therefore not regenerated.
+- The window-only fe3d v\ :sub:`sys` moved by at most 0.006 km/s.
+- Before the fix, the hydro differences were: Fe -0.029, Fe strong -0.030, Fe weak +0.018, V -0.002, Mg -0.043,
+  Ca -0.010, Cr -0.028 and Cr strong -0.023 km/s.
 
 Caveats
 -------
@@ -255,12 +445,6 @@ Caveats
   - its piecewise-constant cells against fe3d's linear radial interpolation;
   - the 3-degree regrid of the C32 cubed sphere.
 
-- **fe3d wing window.** fe3d computes each line's Lorentz wings within a fixed +-45 km/s window around the
-  *rest-frame* line centre, and only the profile inside the window is Doppler-shifted. For strong lines this
-  leaves a step of about 5 % of the line peak at +-45 km/s, which gCMCRT, with its per-cell shifted opacity,
-  does not have. The CCF hipass suppresses it, and it does not move v\ :sub:`sys` at the level of this
-  comparison. A Doppler-shifted or wider window would remove it.
-
 - **gCMCRT and inclined views.** In gCMCRT's wind projection, the terms in cos(view theta) have the opposite
   sign to its own ray geometry when the theta index runs from +z. They are consistent with GCM data ordered from
   south to north. This does not matter at the edge-on view used here (view theta = 90 degrees) and would matter
@@ -270,5 +454,5 @@ Caveats
   uniform stellar disc, no refraction, no scattering, the 10\ :sup:`-6` bar species cut and the same annulus
   bottom.
 
-- **Scope.** One hydro dump (130 rotations) and spectral windows only. The MHD dumps were not run. Line-list and
+- **Scope.** Two dumps (hydro 130 rotations, MHD 100 G 106 rotations) and spectral windows only. Line-list and
   chemistry differences are excluded by construction; they are covered on :doc:`fe3d_vs_prt`.
