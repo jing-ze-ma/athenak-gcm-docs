@@ -1,0 +1,265 @@
+MHD runs: magnetic Reynolds number and magnetic drag
+====================================================
+
+*Jing-Ze Ma with Claude Opus 5.5.*
+
+Many GCMs of hot Jupiters treat the magnetic field as a drag on the winds, a Rayleigh friction
+-u/tau\ :sub:`mag` with the time scale of Perna, Menou & Rauscher (2010). This page shows the magnetic Reynolds
+number R\ :sub:`m` of our MHD runs and explains why that time scale does not describe them.
+
+**Answer.** R\ :sub:`m` is far above 1 in the upper atmosphere of every run (median 80 to 6x10\ :sup:`4` at
+1 mbar). It stays above ~1 down to 100 bar, except for a dip to 0.1 to 0.6 near 1 bar in WASP-76b 30 G and the 100 G runs. The tau\ :sub:`mag` estimate assumes R\ :sub:`m` << 1. In our runs the
+field is instead carried and wound up by the flow, to 2 to 110 times the imposed dipole, and the drag is set by
+the tension of that wound-up field. The tau\ :sub:`mag` estimate then fails in both size and trend. Built from the
+imposed dipole, it predicts that drag grows ~1000 times from 1 G to 30 G, but TOI-1518b keeps 92 % and 75 % of its
+hydro jet speed. Built from the real field, it predicts that every jet stops within hours, which none does.
+
+Runs and method
+---------------
+
+The runs are the MHD runs on :doc:`runs` (polar dipole aligned with the rotation axis, see "Magnetic field" there).
+We use one dump per run: WASP-76b 30 G (433 rotations), TOI-1518b 1, 10, 20 and 30 G (203, 102, 257 and 203
+rotations), WASP-178b 30 G (132), WASP-189b 30 G (143), 100 G (134), 100 G with v\ :sub:`A` cap 10\ :sup:`7` cm/s
+(126), and KELT-20b 1.0 M\ :sub:`J` 100 G (128). TOI-1518b 10 and 30 G and WASP-189b 100 G (v\ :sub:`A` cap
+10\ :sup:`7`) had run only 12 to 17 rotations with the field on. WASP-121b is not included (its runs cannot be
+reached from the machines used here).
+
+Each quantity is computed per cell and then interpolated per column onto isobars, 0.1 dex apart:
+
+- T and p come from the dump's density and internal energy through the runs' 1x EOS table. The horizontal velocity
+  u\ :sub:`h` is taken on the local unit tangents.
+- eta\ :sub:`O` is the Ohmic diffusivity the code itself uses (``ohmic_resistivity = eos``, :doc:`nonideal_mhd`),
+  with the run's own advected electron-fraction tracer.
+- R\ :sub:`m` = abs(u\ :sub:`h`) H\ :sub:`p`/eta\ :sub:`O`. H\ :sub:`p` = -dr/d ln p comes from the horizontal-mean
+  p(r).
+- Isobar statistics are area weighted: the median and the 16 to 84 % range, plus separate means over the dayside
+  (within 90 deg of the substellar longitude) and the nightside.
+
+Magnetic Reynolds number
+------------------------
+
+.. figure:: figures/mhd_drag/rm_profiles.png
+   :alt: magnetic Reynolds number against pressure for ten MHD runs
+   :width: 100%
+
+   log\ :sub:`10` R\ :sub:`m` against pressure for every MHD run: the isobar median (black), the 16 to 84 % range
+   (grey), and the dayside (red dashed) and nightside (blue dotted) means. The dashed grey line is R\ :sub:`m` = 1.
+
+- **Upper atmosphere.** The median log R\ :sub:`m` at 1 mbar is 1.9 (KELT-20b 100 G) to 4.8 (WASP-189b 30 G).
+  At 10 mbar it is 1.5 to 3.2 in every run except KELT-20b 100 G (0.6). The gas there is hot and thermally ionised, so
+  eta\ :sub:`O` is small, while the winds are fast.
+- **0.1 to 10 bar.** eta\ :sub:`O` peaks here (isobar median 10\ :sup:`11.4` to 10\ :sup:`12.8` cm\ :sup:`2`/s
+  at 1 bar). The median R\ :sub:`m` has
+  its minimum here, near 1 bar. That minimum is still 5 to 20 in TOI-1518b (all four fields) and 1.3 to 1.6 in
+  WASP-178b and WASP-189b at 30 G. It drops to 0.1 to 0.6 in WASP-76b 30 G and in the 100 G runs, whose winds the
+  field has already slowed (R\ :sub:`m` uses the actual wind).
+- **Deep layer.** R\ :sub:`m` rises again to 2 to 90 at 100 bar (median log R\ :sub:`m` 0.26 to 1.97).
+- **Day and night.** Above 0.1 bar, the nightside mean of log R\ :sub:`m` is 0.6 to 4.6 dex below the dayside
+  mean. It stays above 0 in TOI-1518b (all fields) and WASP-189b 30 G. It falls below 0 near 0.1 to 1 bar in
+  WASP-76b and WASP-178b, from ~3 mbar down in WASP-189b 100 G, and from ~0.3 mbar down in KELT-20b 100 G.
+
+.. figure:: figures/mhd_drag/rm_latp.png
+   :alt: zonal-mean magnetic Reynolds number versus latitude and pressure for two runs
+   :width: 85%
+
+   Zonal-mean log\ :sub:`10` R\ :sub:`m` against latitude and pressure for a weak-field run (TOI-1518b 1 G, left)
+   and a strong-field run (WASP-189b 100 G, right). The white contour is R\ :sub:`m` = 1. Blank cells at the
+   top and bottom are isobars that a column does not reach.
+
+The conventional drag time scale
+--------------------------------
+
+Perna et al. (2010) estimate the drag from the current that a zonal wind drives through an imposed dipole. If the
+induced field is small, the current is j = sigma (E + v x B/c), with B the imposed field. The Lorentz force j x B/c
+then acts on the wind as a linear friction, -u/tau\ :sub:`mag`, with (their Eq. 14, Gaussian units, theta the
+colatitude)
+
+.. math::
+
+   \tau_{\rm mag} \simeq \frac{4\pi\rho\,\eta}{B^2\,|\cos\theta|}
+   = \frac{\eta}{v_A^2\,|\sin\lambda|},
+   \qquad v_A^2 = \frac{B^2}{4\pi\rho},
+
+where lambda is the latitude. The derivation needs R\ :sub:`m` << 1 ("it is important that R\ :sub:`m` << 1 in
+the model atmosphere"). It also assumes that there is no self-induced field, so that the dipole is the only
+field. The time scale is then a property of the local gas (rho, eta) and of the imposed B alone, and it scales as
+B\ :sup:`-2`.
+
+The two assumptions are one statement. For a flow u over a length L, the steady induction equation gives an
+induced field b ~ R\ :sub:`m` B. Only if R\ :sub:`m` << 1 is b small and E + v x B/c fixed by the imposed B. The
+expression can also be written as tau\ :sub:`mag`/t\ :sub:`A` = eta/(v\ :sub:`A` L) = 1/S, where
+t\ :sub:`A` = L/v\ :sub:`A` is the Alfvén crossing time and S the Lundquist number. For S >> 1, tau\ :sub:`mag` is
+shorter than the time the field needs to respond to the flow at all. The formula is then outside its range of
+validity, not a strong drag.
+
+Why it fails in our runs
+------------------------
+
+**The field is frozen in and wound up.** At R\ :sub:`m` >> 1, the flow carries the field lines. The jet shears the
+poloidal dipole into a toroidal field until diffusion and the back-reaction stop the winding. The motional field
+v x B/c is then mostly cancelled by the electric field of the induced currents (E ≈ -v x B/c). j is set by the
+curl of the induced field, not by sigma v x B with the dipole. At 1 bar, the median abs(B) is 2 to 110 times the
+local dipole (table below). The amplification is largest where R\ :sub:`m` is largest (TOI-1518b 1 G: 78 G from a
+0.7 G dipole) and smallest in the 100 G runs, where R\ :sub:`m` ~ 1. It also saturates: in TOI-1518b, a dipole 30
+times stronger (1 to 30 G) gives a field only 4.7 times stronger at 1 bar (78 to 362 G). The Lorentz force is then
+the Maxwell stress of this field, (B·∇)B/4π - ∇(B\ :sup:`2`/8π). Its tension moves angular momentum between
+latitudes and depths. It is not a local friction with a fixed time scale. It can even reverse the flow: in
+WASP-178b and WASP-189b at 30 G and in WASP-189b 100 G, the upper equatorial flow (10\ :sup:`-6` to
+10\ :sup:`-3` bar) turns westward. Rogers & Komacek (2014) found westward mean equatorial flows in their hotter MHD
+models too. Rogers & Showman (2014) found induced fields much larger than the imposed one. They traced the
+difference from drag-based models to the treatment of the field geometry and its evolution.
+
+**tau\ :sub:`mag` gives the wrong trend.** The figure and table compare tau\ :sub:`mag` with the advection time
+t\ :sub:`adv` = R\ :sub:`p`/abs(u\ :sub:`h`), using the runs' own rho, eta\ :sub:`O` and latitude (cells with
+abs(latitude) > 10 deg). We use either the imposed dipole at that radius or the actual abs(B) of the dump.
+
+.. figure:: figures/mhd_drag/tau_mag.png
+   :alt: Perna et al. drag time with the imposed dipole and the actual field, against the advection time
+   :width: 100%
+
+   Isobar medians and 16 to 84 % ranges of tau\ :sub:`mag` = 4 pi rho eta\ :sub:`O`/(B\ :sup:`2` abs(sin lambda))
+   for B = the imposed dipole (blue) and B = the actual field (red dashed), against
+   t\ :sub:`adv` = R\ :sub:`p`/abs(u\ :sub:`h`) (black). Runs: TOI-1518b 1 and 30 G, WASP-189b 30 and 100 G.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 8 12 12 10 14 14 10
+
+   * - run
+     - B [G]
+     - v\ :sub:`max` hydro [km/s]
+     - v\ :sub:`max` MHD [km/s]
+     - MHD/hydro
+     - log tau\ :sub:`mag`/t\ :sub:`adv`, dipole, 0.1 bar
+     - log tau\ :sub:`mag`/t\ :sub:`adv`, actual B, 0.1 bar
+     - abs(B)/B\ :sub:`dip`, 1 bar
+   * - TOI-1518b
+     - 1
+     - 13.85
+     - 12.74
+     - 0.92
+     - +2.46
+     - -0.93
+     - 109
+   * - TOI-1518b
+     - 10
+     - 13.85
+     - 12.26
+     - 0.89
+     - +0.10
+     - -2.39
+     - 41
+   * - TOI-1518b
+     - 20
+     - 13.85
+     - 12.23
+     - 0.88
+     - -0.51
+     - -2.64
+     - 19
+   * - TOI-1518b
+     - 30
+     - 13.85
+     - 10.45
+     - 0.75
+     - -0.95
+     - -2.88
+     - 17
+   * - WASP-76b
+     - 30
+     - 13.90
+     - 4.83
+     - 0.35
+     - -0.29
+     - -1.76
+     - 6
+   * - WASP-178b
+     - 30
+     - 7.15
+     - 0.98
+     - 0.14
+     - -0.94
+     - -2.74
+     - 10
+   * - WASP-189b
+     - 30
+     - 6.89
+     - 1.53
+     - 0.22
+     - -1.37
+     - -3.15
+     - 14
+   * - WASP-189b
+     - 100
+     - 6.89
+     - 1.02
+     - 0.15
+     - -1.44
+     - -2.67
+     - 3.1
+   * - WASP-189b (v\ :sub:`A` 10\ :sup:`7`)
+     - 100
+     - 6.89
+     - 0.68
+     - 0.10
+     - -1.56
+     - -2.80
+     - 3.1
+   * - KELT-20b 1.0 M\ :sub:`J`
+     - 100
+     - 6.81
+     - 0.35
+     - 0.05
+     - -0.76
+     - -1.55
+     - 2.0
+
+v\ :sub:`max` is the largest eastward zonal-mean wind within 6 deg of the equator above 100 bar. In the
+strong-field runs it is a weak deep jet below a westward upper flow. The tau\ :sub:`mag`/t\ :sub:`adv` columns are
+the differences of the isobar medians of log tau\ :sub:`mag` and log t\ :sub:`adv`. abs(B)/B\ :sub:`dip` is the
+ratio of the isobar medians of abs(B) and of the local dipole strength.
+
+- **The B\ :sup:`2` scaling is not seen.** In TOI-1518b, tau\ :sub:`mag` from the dipole falls by 3.1 dex (a factor
+  ~1200) from 1 to 30 G at 0.1 bar. At 1 G it is ~300 times longer than t\ :sub:`adv` (negligible drag); at 30 G it
+  is ~9 times shorter (strong drag). A Rayleigh friction this much stronger would reduce the jet many times over.
+  The runs lose 8 % and 25 % of the hydro speed.
+- **The magnitude is wrong across planets.** TOI-1518b 30 G and WASP-178b 30 G have the same dipole-based
+  tau\ :sub:`mag`/t\ :sub:`adv` at 0.1 bar (10\ :sup:`-0.95` and 10\ :sup:`-0.94`). They keep 75 % and 14 % of
+  their hydro jets. From 30 to 100 G in WASP-189b, B\ :sup:`2` grows 11 times; the jet goes from 22 % to 15 % of
+  hydro.
+- **With the actual field, every jet should stop.** With the real abs(B), tau\ :sub:`mag` is shorter than
+  t\ :sub:`adv` at 0.1 bar in every run, by 1 to 3 dex. Above 10 mbar it is at most ~10 minutes (isobar
+  median), against t\ :sub:`adv` of 3 hours to 2 weeks. In TOI-1518b 1 G it is 9 times shorter than t\ :sub:`adv` at 0.1 bar and 3.5 dex
+  shorter at 1 mbar, yet the jet keeps 92 % of its hydro speed. The large field does not brake the flow the way
+  j = sigma v x B would, because the currents that friction needs are cancelled by the induced E.
+
+The drag in these runs is therefore a property of the coupled flow and field: how far the jet can wind the field
+before diffusion, reconnection or the back-reaction stop it, and where the tension of that field moves the
+momentum. It depends on the planet's rotation, heating and conductivity profile together, not on B alone. A GCM
+with R\ :sub:`m` >~ 1 needs the induction equation (as here, or Rogers & Komacek 2014). A Rayleigh drag with
+tau\ :sub:`mag` is only safe where R\ :sub:`m` << 1 throughout. That holds in cooler atmospheres, not in these
+ultra-hot Jupiters.
+
+Caveats
+-------
+
+- R\ :sub:`m` depends on the length scale. H\ :sub:`p` (several hundred km) is the vertical scale of the shear;
+  a horizontal scale (~R\ :sub:`p`) would make R\ :sub:`m` about 2 dex larger.
+- One snapshot per run. Three runs are young (12 to 17 rotations with the field on), and KELT-20b 100 G was still
+  running.
+- eta\ :sub:`O` uses the code's caps (10\ :sup:`15` cm\ :sup:`2`/s). Where the Alfvén-speed cap adds mass in the
+  upper atmosphere, rho there is the capped value, which lengthens tau\ :sub:`mag` there.
+- Ambipolar diffusion (larger than Ohmic above ~1 mbar) is not included in R\ :sub:`m`. It lowers the effective
+  R\ :sub:`m` in the uppermost layers only.
+
+References
+----------
+
+- Perna, R., Menou, K., & Rauscher, E. 2010, ApJ, 719, 1421, "Magnetic Drag on Hot Jupiter Atmospheric Winds",
+  `arXiv:1003.3838 <https://arxiv.org/abs/1003.3838>`_.
+- Menou, K. 2012, ApJ, 745, 138, "Magnetic Scaling Laws for the Atmospheres of Hot Giant Exoplanets",
+  `arXiv:1108.3592 <https://arxiv.org/abs/1108.3592>`_.
+- Rogers, T. M., & Showman, A. P. 2014, ApJL, 782, L4, "Magnetohydrodynamic Simulations of the Atmosphere of
+  HD 209458b", `arXiv:1401.5815 <https://arxiv.org/abs/1401.5815>`_.
+- Rogers, T. M., & Komacek, T. D. 2014, ApJ, 794, 132, "Magnetic Effects in Hot Jupiter Atmospheres",
+  `arXiv:1409.0519 <https://arxiv.org/abs/1409.0519>`_.
