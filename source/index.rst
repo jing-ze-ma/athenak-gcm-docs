@@ -45,7 +45,6 @@ with this one.
 
    runs
    hydro_runs
-   ohmic_dissipation
    planets
    prt_postprocessing
    fe3d_vs_prt
