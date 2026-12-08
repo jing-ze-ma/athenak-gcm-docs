@@ -48,6 +48,7 @@ with this one.
    planets
    prt_postprocessing
    fe3d_vs_prt
+   fe3d_vs_gcmcrt
    kelt20b
 
 .. toctree::

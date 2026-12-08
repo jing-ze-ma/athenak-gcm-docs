@@ -207,7 +207,9 @@ fe3d against petitRADTRANS
 --------------------------
 
 On the same 1-D columns the two codes give per-species v\ :sub:`sys` within 0.05 km/s of each other (Cr weak:
-+0.2 to +0.3 km/s), 5-50 times below the De Lia+26 errors: :doc:`fe3d_vs_prt`.
++0.2 to +0.3 km/s), 5-50 times below the De Lia+26 errors: :doc:`fe3d_vs_prt`. The 3-D transport of fe3d (slant rays,
+per-cell Doppler shift, phases, limbs) agrees with the independent code gCMCRT to -0.04 to +0.02 km/s in
+v\ :sub:`sys`: :doc:`fe3d_vs_gcmcrt`.
 
 Limitations
 -----------
