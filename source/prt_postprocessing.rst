@@ -203,6 +203,12 @@ reads back the CCF peak to map velocity to pressure. It was used to check the pr
 paper (it agrees within 0.15 dex, with Cr weak 0.5 dex deeper). A 3-D version of the same calibration, with the
 LOS velocity replaced by v(log p), was run through ``fe3d``. Neither enters the RV comparison.
 
+fe3d against petitRADTRANS
+--------------------------
+
+On the same 1-D columns the two codes give per-species v\ :sub:`sys` within 0.05 km/s of each other (Cr weak:
++0.2 to +0.3 km/s), 5-50 times below the De Lia+26 errors: :doc:`fe3d_vs_prt`.
+
 Limitations
 -----------
 

@@ -6,7 +6,7 @@ measured the velocity shift v\ :sub:`sys` of seven neutral-species signals (thei
 6 km/s. The weak Fe I lines and V I are blue-shifted by about 6 km/s, and Mg I and the strong Fe I lines sit near
 rest. This page compares those shifts with synthetic MAROON-X transits computed from the 3-D runs of
 :doc:`runs` (parameters and decks: :doc:`planets`; post-processing:
-:doc:`prt_postprocessing`).
+:doc:`prt_postprocessing`; fe3d against petitRADTRANS: :doc:`fe3d_vs_prt`).
 
 The comparison uses only the measured shifts. The probed pressures that the paper infers for each species are not
 used here, and neither is the wind-vs-pressure profile built from them.

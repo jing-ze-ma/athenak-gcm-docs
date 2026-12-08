@@ -47,6 +47,7 @@ with this one.
    hydro_runs
    planets
    prt_postprocessing
+   fe3d_vs_prt
    kelt20b
 
 .. toctree::
