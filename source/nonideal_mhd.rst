@@ -296,6 +296,9 @@ Keys
 +--------------------------+-------------------------------+------------------------------------------+
 
 
+The Ohmic and ambipolar heating measured in the production MHD runs, and its comparison with the kinematic model
+of Knierim et al. (2022), are on :doc:`ohmic_dissipation`.
+
 .. _ohmeos-1207:
 
 Explicit keys (ohmeos-1207)
