@@ -5,14 +5,15 @@ MHD runs: magnetic Reynolds number and magnetic drag
 
 Many GCMs of hot Jupiters treat the magnetic field as a drag on the winds, a Rayleigh friction
 -u/tau\ :sub:`mag` with the time scale of Perna, Menou & Rauscher (2010). This page shows the magnetic Reynolds
-number R\ :sub:`m` of our MHD runs and explains why that time scale does not describe them.
+number R\ :sub:`m` of our MHD runs and explains why the derivation of that time scale does not
+apply to them.
 
 **Answer.** R\ :sub:`m` is far above 1 in the upper atmosphere of every run (median 80 to 6x10\ :sup:`4` at
 1 mbar). It stays above ~1 down to 100 bar, except for a dip to 0.1 to 0.6 near 1 bar in WASP-76b 30 G and the 100 G runs. The tau\ :sub:`mag` estimate assumes R\ :sub:`m` << 1. In our runs the
 field is instead carried and wound up by the flow, to 2 to 110 times the imposed dipole, and the drag is set by
-the tension of that wound-up field. The tau\ :sub:`mag` estimate then fails in both size and trend. Built from the
-imposed dipole, it predicts that drag grows ~1000 times from 1 G to 30 G, but TOI-1518b keeps 92 % and 75 % of its
-hydro jet speed. Built from the real field, it predicts that every jet stops within hours, which none does.
+the tension of that wound-up field. The tau\ :sub:`mag` estimate is
+then used outside its range of validity. How far the resulting winds depart from the drag scaling v ~ 1/B is not
+settled by the equatorial jet speeds given here (see below).
 
 Runs and method
 ---------------
@@ -92,8 +93,8 @@ t\ :sub:`A` = L/v\ :sub:`A` is the Alfvén crossing time and S the Lundquist num
 shorter than the time the field needs to respond to the flow at all. The formula is then outside its range of
 validity, not a strong drag.
 
-Why it fails in our runs
-------------------------
+Why it does not apply to our runs
+---------------------------------
 
 **The field is frozen in and wound up.** At R\ :sub:`m` >> 1, the flow carries the field lines. The jet shears the
 poloidal dipole into a toroidal field until diffusion and the back-reaction stop the winding. The motional field
@@ -109,7 +110,7 @@ WASP-178b and WASP-189b at 30 G and in WASP-189b 100 G, the upper equatorial flo
 models too. Rogers & Showman (2014) found induced fields much larger than the imposed one. They traced the
 difference from drag-based models to the treatment of the field geometry and its evolution.
 
-**tau\ :sub:`mag` gives the wrong trend.** The figure and table compare tau\ :sub:`mag` with the advection time
+**tau\ :sub:`mag` against the runs.** The figure and table compare tau\ :sub:`mag` with the advection time
 t\ :sub:`adv` = R\ :sub:`p`/abs(u\ :sub:`h`), using the runs' own rho, eta\ :sub:`O` and latitude (cells with
 abs(latitude) > 10 deg). We use either the imposed dipole at that radius or the actual abs(B) of the dump.
 
@@ -219,21 +220,27 @@ strong-field runs it is a weak deep jet below a westward upper flow. The tau\ :s
 the differences of the isobar medians of log tau\ :sub:`mag` and log t\ :sub:`adv`. abs(B)/B\ :sub:`dip` is the
 ratio of the isobar medians of abs(B) and of the local dipole strength.
 
-- **The B\ :sup:`2` scaling is not seen.** In TOI-1518b, tau\ :sub:`mag` from the dipole falls by 3.1 dex (a factor
-  ~1200) from 1 to 30 G at 0.1 bar. At 1 G it is ~300 times longer than t\ :sub:`adv` (negligible drag); at 30 G it
-  is ~9 times shorter (strong drag). A Rayleigh friction this much stronger would reduce the jet many times over.
-  The runs lose 8 % and 25 % of the hydro speed.
-- **The magnitude is wrong across planets.** TOI-1518b 30 G and WASP-178b 30 G have the same dipole-based
-  tau\ :sub:`mag`/t\ :sub:`adv` at 0.1 bar (10\ :sup:`-0.95` and 10\ :sup:`-0.94`). They keep 75 % and 14 % of
-  their hydro jets. From 30 to 100 G in WASP-189b, B\ :sup:`2` grows 11 times; the jet goes from 22 % to 15 % of
-  hydro.
-- **With the actual field, every jet should stop.** With the real abs(B), tau\ :sub:`mag` is shorter than
-  t\ :sub:`adv` at 0.1 bar in every run, by 1 to 3 dex. Above 10 mbar it is at most ~10 minutes (isobar
-  median), against t\ :sub:`adv` of 3 hours to 2 weeks. In TOI-1518b 1 G it is 9 times shorter than t\ :sub:`adv` at 0.1 bar and 3.5 dex
-  shorter at 1 mbar, yet the jet keeps 92 % of its hydro speed. The large field does not brake the flow the way
-  j = sigma v x B would, because the currents that friction needs are cancelled by the induced E.
+- **Expected scaling with B.** tau\ :sub:`mag` scales as B\ :sup:`-2`, but the wind does not. Where drag balances the
+  forcing, the heat-engine estimate of Koll & Komacek (2018) gives v ~ tau\ :sub:`mag`\ :sup:`1/2`, so v ~ 1/B.
+- **The equatorial jet changes less than 1/B.** In TOI-1518b, the dipole tau\ :sub:`mag` at 0.1 bar is ~300 times longer
+  than t\ :sub:`adv` at 1 G (negligible drag), about equal at 10 G and ~9 times shorter at 30 G. From 10 to 30 G, 1/B
+  allows a slowdown of up to 3; the jet slows by 1.2. In WASP-189b from 30 to 100 G, 1/B gives 3.3; the jet slows by 1.5.
+- **This is a weak test.** v\ :sub:`max` is measured within 6 deg of the equator, where abs(sin lambda) goes to 0 and
+  this drag vanishes, while the tau\ :sub:`mag` medians are for abs(latitude) > 10 deg. TOI-1518b at 10 and 30 G had also
+  run only about 12 rotations with the field on. Winds away from the equator and at the terminator are needed to test 1/B.
+- **Planets differ at the same** tau\ :sub:`mag`\ **/t**\ :sub:`adv`. TOI-1518b 30 G and WASP-178b 30 G have the same
+  dipole-based ratio at 0.1 bar (10\ :sup:`-0.95` and 10\ :sup:`-0.94`), but keep 75 % and 14 % of their hydro jets. The
+  same caveat on the equatorial jet applies.
+- **With the actual field**, tau\ :sub:`mag` is shorter than t\ :sub:`adv` at 0.1 bar in every run, by 1 to 3 dex. Above
+  10 mbar it is at most ~10 minutes (isobar median), against t\ :sub:`adv` of 3 hours to 2 weeks. This does not by
+  itself mean that the jets should stop, because a forced wind settles at a finite speed and the drag vanishes at the
+  equator.
 
-The drag in these runs is therefore a property of the coupled flow and field: how far the jet can wind the field
+*Correction (December 2026):* an earlier version compared the jet speeds with the B\ :sup:`2` scaling of the drag rate and
+concluded that tau\ :sub:`mag` gives the wrong trend and that every jet should stop. That did not follow, since the wind
+scales as 1/B.
+
+At R\ :sub:`m` >> 1 the drag is a property of the coupled flow and field: how far the jet can wind the field
 before diffusion, reconnection or the back-reaction stop it, and where the tension of that field moves the
 momentum. It depends on the planet's rotation, heating and conductivity profile together, not on B alone. A GCM
 with R\ :sub:`m` >~ 1 needs the induction equation (as here, or Rogers & Komacek 2014). A Rayleigh drag with
@@ -257,6 +264,8 @@ References
 
 - Perna, R., Menou, K., & Rauscher, E. 2010, ApJ, 719, 1421, "Magnetic Drag on Hot Jupiter Atmospheric Winds",
   `arXiv:1003.3838 <https://arxiv.org/abs/1003.3838>`_.
+- Koll, D. D. B., & Komacek, T. D. 2018, ApJ, 853, 133, "Atmospheric Circulations of Hot Jupiters as Planetary Heat
+  Engines", `arXiv:1712.07643 <https://arxiv.org/abs/1712.07643>`_.
 - Menou, K. 2012, ApJ, 745, 138, "Magnetic Scaling Laws for the Atmospheres of Hot Giant Exoplanets",
   `arXiv:1108.3592 <https://arxiv.org/abs/1108.3592>`_.
 - Rogers, T. M., & Showman, A. P. 2014, ApJL, 782, L4, "Magnetohydrodynamic Simulations of the Atmosphere of

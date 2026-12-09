@@ -314,10 +314,15 @@ What the shifts say:
 
 **The same-species contrast is the main miss.** Every hydro and weak-field run gives Fe weak - Fe strong between
 -0.13 and +1.52 km/s, and every damped run between -0.16 and -0.99 km/s. The most negative values are -0.99 (t5a1) and
--0.78 (t5a2), so every run misses the observed -5.18 +- 0.76 by at least 5.5 sigma. In this 3-D + CCF pipeline the
-weak and strong Fe lines sample overlapping layers. Their contribution functions overlap over about 2 dex in
-pressure **(unverified)**. A 5 km/s difference between them would need a velocity jump between adjacent layers
-that none of the smooth-drag or MHD runs has.
+-0.78 (t5a2), so every run misses the observed -5.18 +- 0.76 by at least 5.5 sigma. The two
+line sets do probe different layers: the velocity-pressure calibration of the CCF peak (:doc:`prt_postprocessing`) puts
+Fe weak 0.7 dex deeper than Fe strong in the hydro run (log p = -3.85 and -4.52), 1.1 dex in MHD 100 G (-3.89 and
+-4.95) and 0.6 dex in t5a2 (-3.74 and -4.33), against 1.0 dex in De Lia+26 (-3.2 and -4.2). The small contrast is
+therefore a result of the model winds seen through the CCF, not of the two sets probing the same pressure.
+
+*Correction (December 2026):* an earlier version explained the small contrast by contribution functions of the weak
+and strong lines that overlap over 2 dex. That argument is withdrawn. The CCF peak, not the classical contribution
+function, sets the measured shift, and the quoted range had not been computed separately for the two line sets.
 
 Conclusion
 ----------
