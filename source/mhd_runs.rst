@@ -170,9 +170,9 @@ the spot the gas is cold and still.
   way further upstream is not excluded.
 - *Not resolved Ohmic or ambipolar heating.* Computed from the dump's currents, both together would need more than
   10\ :sup:`7` s to supply the spots' internal energy.
-- *The stopped flow supplies part or all of the heat.* Between the fast stream and the spot, the kinetic energy drops by
-  5.4 to 7.3x10\ :sup:`11` erg/g, and the enthalpy rises by 4.8 to 7.7x10\ :sup:`11` erg/g. The two are comparable, but in
-  the hottest WASP-76b spot the enthalpy rise is 1.4 times larger, so the stream's kinetic energy alone is not enough there.
+- *The stopped flow carries a comparable energy.* From the gas just ahead of the front (3 to 5 cells from the spot, on the same
+  shell) to the spot, the kinetic energy drops by 5.0 to 9.0x10\ :sup:`11` erg/g, and the enthalpy rises by 3.0 to
+  9.1x10\ :sup:`11` erg/g. The result depends on which upstream gas is compared with the spot, so it does not settle the cause.
 - *Not excluded:* dissipation of the magnetic field at the grid scale, which the total-energy scheme turns into heat, or
   errors of the internal energy where the magnetic energy is large. The magnetic pressure in the spots is mostly 2 to 10
   times the gas pressure.
