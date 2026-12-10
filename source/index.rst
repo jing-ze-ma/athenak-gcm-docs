@@ -45,6 +45,7 @@ with this one.
 
    runs
    hydro_runs
+   mhd_runs
    mhd_drag
    planets
    prt_postprocessing

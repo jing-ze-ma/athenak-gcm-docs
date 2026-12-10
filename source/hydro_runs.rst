@@ -2,6 +2,7 @@ Hydro runs: maps
 ================
 
 Two-dimensional views of the newest hydro dump of each ``deep_hot_jupiter_rt`` hydro run listed on :doc:`planets`.
+The same figures for the MHD runs are on :doc:`mhd_runs`.
 Every figure uses the same colour scales for all planets: T from 937 to 4648 K, u\ :sub:`phi` from -18.6 to
 +18.6 km/s (the 0.5 and 99.5 percentiles of T and of abs(u\ :sub:`phi`) over all planets and panels). Each title gives
 the planet, T\ :sub:`eq` (the deck's ``Teq``) and the rotation count t omega/2 pi of the dump.

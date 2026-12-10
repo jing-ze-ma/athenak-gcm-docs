@@ -18,7 +18,7 @@ settled by the equatorial jet speeds given here (see below).
 Runs and method
 ---------------
 
-The runs are the MHD runs on :doc:`runs` (polar dipole aligned with the rotation axis, see "Magnetic field" there).
+The runs are the MHD runs on :doc:`runs` (polar dipole aligned with the rotation axis, see "Magnetic field" there). Their temperature and wind maps are on :doc:`mhd_runs`.
 We use one dump per run: WASP-76b 30 G (433 rotations), TOI-1518b 1, 10, 20 and 30 G (203, 102, 257 and 203
 rotations), WASP-178b 30 G (132), WASP-189b 30 G (143), 100 G (134), 100 G with v\ :sub:`A` cap 10\ :sup:`7` cm/s
 (126), and KELT-20b 1.0 M\ :sub:`J` 100 G (128). TOI-1518b 10 and 30 G and WASP-189b 100 G (v\ :sub:`A` cap
