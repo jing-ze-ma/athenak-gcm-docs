@@ -107,6 +107,24 @@ by up to 9 points, and using the horizontal-mean H\ :sub:`p` raises the nightsid
    and a strong-field run (WASP-189b 100 G, right). The white contour is R\ :sub:`m` = 1. Blank cells at the
    top and bottom are isobars that a column does not reach.
 
+Wind implied by Beltz+22 Fig. 1
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Fig. 1 of Beltz et al. (2022) plots R\ :sub:`m` = U H/eta and the drag time tau\ :sub:`mag` = 4 pi rho eta/(B\ :sup:`2` abs(sin lambda))
+for the same cells. Their product does not contain eta, so the two panels together give the wind they imply:
+U\ :sub:`fig` = R\ :sub:`m` tau\ :sub:`mag` B\ :sup:`2` g/(4 pi p), with B = 3 G, abs(sin lambda) = 1 and both colour bars read as natural logs.
+U\ :sub:`fig` falls by about 3 to 3.6 dex from 10\ :sup:`-5` to 10-100 bar, while their own 3 G winds (Table 2, Fig. 4) are near
+zero above 0.01 bar and peak at 0.1-1 bar. Its level is about 10\ :sup:`-5.9` of the true wind, close to a wind in GCM units
+(1/(Omega R\ :sub:`p`) = 10\ :sup:`-5.7`); even then a factor of about p\ :sup:`-1/2` stays unexplained.
+
+.. figure:: figures/mhd_drag/beltz_Ufig.png
+   :alt: wind implied by the two panels of Beltz et al. 2022 Fig. 1, in the temperature-pressure plane and against pressure
+   :width: 100%
+
+   (a) Each read pixel of Beltz et al. (2022) Fig. 1 in the T-p plane, coloured by U\ :sub:`fig`. (b) U\ :sub:`fig` against pressure
+   (median and 16 to 84 % range), U\ :sub:`fig` x Omega R\ :sub:`p` (U read as GCM units), their Table 2 maxima and Fig. 4 zonal-mean
+   winds for 3 G, and the median abs(u\ :sub:`phi`) of our WASP-76b hydro and 30 G runs.
+
 The conventional drag time scale
 --------------------------------
 
@@ -312,3 +330,5 @@ References
   HD 209458b", `arXiv:1401.5815 <https://arxiv.org/abs/1401.5815>`_.
 - Rogers, T. M., & Komacek, T. D. 2014, ApJ, 794, 132, "Magnetic Effects in Hot Jupiter Atmospheres",
   `arXiv:1409.0519 <https://arxiv.org/abs/1409.0519>`_.
+- Beltz, H., Rauscher, E., Roman, M. T., & Guilliat, A. 2022, AJ, 163, 35, "Exploring the Effects of Active Magnetic Drag in a
+  GCM of the Ultra-Hot Jupiter WASP-76b", `arXiv:2109.13371 <https://arxiv.org/abs/2109.13371>`_.
