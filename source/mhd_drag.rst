@@ -59,6 +59,46 @@ Magnetic Reynolds number
   mean. It stays above 0 in TOI-1518b (all fields) and WASP-189b 30 G. It falls below 0 near 0.1 to 1 bar in
   WASP-76b and WASP-178b, from ~3 mbar down in WASP-189b 100 G, and from ~0.3 mbar down in KELT-20b 100 G.
 
+**Share of each side with** R\ :sub:`m` **> 1.** Medians and means hide the spread over the nightside. The table gives the
+share of the area with R\ :sub:`m` > 1 for WASP-76b, in the hydro run (306 rotations) and the 30 G run (433). On the dayside
+it is 88 % or more down to 0.1 bar. With equilibrium ionisation, about half of the 30 G nightside or more is below 1 from
+1 mbar down. The advected electrons raise the nightside share at pressures of 10 mbar and lower, but hardly at 0.1 and 1 bar.
+
+.. list-table:: WASP-76b: area with R\ :sub:`m` > 1 [%], dayside / nightside
+   :header-rows: 1
+
+   * - p [bar]
+     - hydro, equilibrium electrons
+     - 30 G, equilibrium electrons
+     - 30 G, advected electrons
+   * - 10\ :sup:`-4`
+     - 100 / 82
+     - 100 / 58
+     - 100 / 82
+   * - 10\ :sup:`-3`
+     - 99 / 58
+     - 100 / 49
+     - 100 / 73
+   * - 10\ :sup:`-2`
+     - 96 / 52
+     - 97 / 35
+     - 98 / 61
+   * - 0.1
+     - 89 / 52
+     - 88 / 32
+     - 88 / 33
+   * - 1
+     - 64 / 69
+     - 17 / 10
+     - 17 / 10
+
+R\ :sub:`m` is defined differently in this table than in the rest of the page: abs(u\ :sub:`phi`) H/eta, with the zonal wind instead of
+abs(u\ :sub:`h`), and the local H = p/(rho g) of each cell instead of the H\ :sub:`p` of the horizontal-mean p(r). The
+diffusivity is eta = 230 T\ :sup:`1/2`/x\ :sub:`e` cm\ :sup:`2`/s, without the code's Spitzer term and cap. The equilibrium
+x\ :sub:`e` is the Saha ionisation of the run's EOS, with condensation; a Saha sum over H to Ni without condensation
+changes the shares by less than 3 points. The advected x\ :sub:`e` is the run's tracer, as in the rest of the page. Using abs(u\ :sub:`h`) raises the shares
+by up to 9 points, and using the horizontal-mean H\ :sub:`p` raises the nightside shares by 2 to 8 points.
+
 .. figure:: figures/mhd_drag/rm_latp.png
    :alt: zonal-mean magnetic Reynolds number versus latitude and pressure for two runs
    :width: 85%
