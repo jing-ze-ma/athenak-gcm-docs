@@ -226,7 +226,7 @@ ratio of the isobar medians of abs(B) and of the local dipole strength.
   than t\ :sub:`adv` at 1 G (negligible drag), about equal at 10 G and ~9 times shorter at 30 G. From 10 to 30 G, 1/B
   allows a slowdown of up to 3; the jet slows by 1.2. In WASP-189b from 30 to 100 G, 1/B gives 3.3; the jet slows by 1.5.
 - **This is a weak test.** v\ :sub:`max` is measured within 6 deg of the equator, where abs(sin lambda) goes to 0 and
-  this drag vanishes, while the tau\ :sub:`mag` medians are for abs(latitude) > 10 deg. TOI-1518b at 10 and 30 G had also
+  this drag vanishes, while the tau\ :sub:`mag` medians are for abs(latitude) > 10 deg. TOI-1518b at 1, 10 and 30 G had also
   run only about 12 rotations with the field on. Winds away from the equator and at the terminator are needed to test 1/B.
 - **Planets differ at the same** tau\ :sub:`mag`\ **/t**\ :sub:`adv`. TOI-1518b 30 G and WASP-178b 30 G have the same
   dipole-based ratio at 0.1 bar (10\ :sup:`-0.95` and 10\ :sup:`-0.94`), but keep 75 % and 14 % of their hydro jets. The

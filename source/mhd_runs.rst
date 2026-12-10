@@ -165,8 +165,9 @@ leaves the dayside at 11 to 12 km/s, 2.3 to 2.7 times the fast magnetosonic spee
 of longitude (a few cells), where abs(B) rises from 10-20 G to 100-115 G. T rises from about 2600 K to 4600-5200 K there. Behind
 the spot the gas is cold and still.
 
-- *Not the Alfvén-speed cap.* The density in the spots is at least 5 times the value the cap would impose, and the tracer
-  of added mass is zero there (at most 3x10\ :sup:`-11`).
+- *The Alfvén-speed cap does not act in the spots.* The density in the spots is at least 5 times the value the cap would impose, and the tracer
+  of added mass is zero there (at most 3x10\ :sup:`-11`). Where the cap does act it turns some kinetic energy into heat, and gas heated that
+  way further upstream is not excluded.
 - *Not resolved Ohmic or ambipolar heating.* Computed from the dump's currents, both together would need more than
   10\ :sup:`7` s to supply the spots' internal energy.
 - *The stopped flow supplies part or all of the heat.* Between the fast stream and the spot, the kinetic energy drops by
@@ -199,7 +200,7 @@ The eastward jet survives but is much weaker and shallower than in the hydro run
 6 degrees of the equator is 4.8 km/s near 3x10\ :sup:`-3` bar (hydro 13.9 km/s at 10\ :sup:`-4` bar). At 10\ :sup:`-4` bar the
 jet covers only the evening side and part of the nightside, and gas leaves the dayside westward across the other
 terminator at up to 12 km/s. At 1 bar the winds stay below 0.5 km/s. Two night-side spots are hotter than the dayside
-(see "Hot spots" below).
+(see "Hot spots on the nightside" above).
 
 .. figure:: figures/mhd_runs/maps_w76_b30.png
    :alt: temperature and zonal wind maps of the MHD run wasp76b_mhd30_hyd_1113 at three pressure levels
