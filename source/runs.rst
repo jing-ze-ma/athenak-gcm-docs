@@ -10,7 +10,8 @@ run are on :doc:`planets`; maps of every hydro run are on :doc:`hydro_runs`, tho
 spectral post-processing is on :doc:`prt_postprocessing`.
 
 The MHD runs use binary c3ee3a77c on NVIDIA A100 GPUs, or the same code built for AMD MI300A at e74a3239c (that
-build differs from c3ee3a77c only in two comment and line wraps). The hydro spin-ups of WASP-76b, TOI-1518b,
+build differs from c3ee3a77c only in two comment and line wraps). The exceptions are TOI-1518b 1 and 10 G (44cef352)
+and 30 G (d3b3f2e5), which ran on other builds; whether these give the same physics was not checked **(unverified)**. The hydro spin-ups of WASP-76b, TOI-1518b,
 WASP-178b, WASP-189b and TOI-2109b ran on commit 4f6a6ba60 of the same branch up to their last dumps (the
 newest segment command lines). Its commit messages describe speed changes only. That these builds give the same physics as c3ee3a77c was not
 checked **(unverified)**. Continuing a run on the other GPU type is not bitwise, because the compiler, FMA

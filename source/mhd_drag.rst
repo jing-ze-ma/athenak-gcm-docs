@@ -21,7 +21,7 @@ Runs and method
 The runs are the MHD runs on :doc:`runs` (polar dipole aligned with the rotation axis, see "Magnetic field" there). Their temperature and wind maps are on :doc:`mhd_runs`.
 We use one dump per run: WASP-76b 30 G (433 rotations), TOI-1518b 1, 10, 20 and 30 G (203, 102, 257 and 203
 rotations), WASP-178b 30 G (132), WASP-189b 30 G (143), 100 G (134), 100 G with v\ :sub:`A` cap 10\ :sup:`7` cm/s
-(126), and KELT-20b 1.0 M\ :sub:`J` 100 G (128). TOI-1518b 10 and 30 G and WASP-189b 100 G (v\ :sub:`A` cap
+(126), and KELT-20b 1.0 M\ :sub:`J` 100 G (128). TOI-1518b 1, 10 and 30 G and WASP-189b 100 G (v\ :sub:`A` cap
 10\ :sup:`7`) had run only 12 to 17 rotations with the field on. WASP-121b is not included (its runs cannot be
 reached from the machines used here).
 
@@ -252,7 +252,7 @@ Caveats
 
 - R\ :sub:`m` depends on the length scale. H\ :sub:`p` (several hundred km) is the vertical scale of the shear;
   a horizontal scale (~R\ :sub:`p`) would make R\ :sub:`m` about 2 dex larger.
-- One snapshot per run. Three runs are young (12 to 17 rotations with the field on), and KELT-20b 100 G was still
+- One snapshot per run. Four runs are young (12 to 17 rotations with the field on), and KELT-20b 100 G was still
   running.
 - eta\ :sub:`O` uses the code's caps (10\ :sup:`15` cm\ :sup:`2`/s). Where the Alfvén-speed cap adds mass in the
   upper atmosphere, rho there is the capped value, which lengthens tau\ :sub:`mag` there.
