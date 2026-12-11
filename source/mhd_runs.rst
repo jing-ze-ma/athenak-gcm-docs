@@ -161,7 +161,7 @@ sphere. No hydro run has them; at the WASP-76b spots the hydro temperature is 18
 rims stay below the dayside maximum.
 
 We followed the flow into the spots of WASP-76b (longitude -142 to -146, latitude -54 and +55) and TOI-1518b 20 G. Gas
-leaves the dayside at 11 to 12 km/s, 2.3 to 2.7 times the fast magnetosonic speed. It stops within about 10 to 15 degrees
+leaves the dayside at 11 to 12 km/s, 2.4 to 2.7 times the fast magnetosonic speed (sound speed from Gamma\ :sub:`1` of the run EOS, 1.12 to 1.17 there). It stops within about 10 to 15 degrees
 of longitude (a few cells), where abs(B) rises from 10-20 G to 100-115 G. T rises from about 2600 K to 4600-5200 K there. Behind
 the spot the gas is cold and still.
 

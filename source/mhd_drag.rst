@@ -111,11 +111,17 @@ Wind implied by Beltz+22 Fig. 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Fig. 1 of Beltz et al. (2022) plots R\ :sub:`m` = U H/eta and the drag time tau\ :sub:`mag` = 4 pi rho eta/(B\ :sup:`2` abs(sin lambda))
-for the same cells. Their product does not contain eta, so the two panels together give the wind they imply:
-U\ :sub:`fig` = R\ :sub:`m` tau\ :sub:`mag` B\ :sup:`2` g/(4 pi p), with B = 3 G, abs(sin lambda) = 1 and both colour bars read as natural logs.
+for the same cells; each point is one grid cell (their caption: one T and p has a range of tau\ :sub:`mag` because of the latitude).
+Their product does not contain eta, so the two panels together give the wind they imply:
+U\ :sub:`fig` = R\ :sub:`m` tau\ :sub:`mag` B\ :sup:`2` g abs(sin lambda)/(4 pi p), with B = 3 G and both colour bars read as natural logs.
+Beltz et al. give eta in cm\ :sup:`2` s\ :sup:`-1` and tau\ :sub:`mag` in Gaussian form, so U\ :sub:`fig` is evaluated in cgs
+(their Table 1 values converted from SI). The latitude of a point is not known, so abs(sin lambda) enters as its geometric mean over
+the cells of their T31 grid (48 Gaussian latitudes, the same number of cells on each), 10\ :sup:`-0.30`; the area-weighted mean over
+abs(lambda) > 5 degrees gives 10\ :sup:`-0.35` and the median cell 10\ :sup:`-0.15`.
 U\ :sub:`fig` falls by about 3 to 3.6 dex from 10\ :sup:`-5` to 10-100 bar, while their own 3 G winds (Table 2, Fig. 4) are near
-zero above 0.01 bar and peak at 0.1-1 bar. Its level is about 10\ :sup:`-5.9` of the true wind, close to a wind in GCM units
-(1/(Omega R\ :sub:`p`) = 10\ :sup:`-5.7`); even then a factor of about p\ :sup:`-1/2` stays unexplained.
+zero above 0.01 bar and peak at 0.1-1 bar. Its level is about 10\ :sup:`-6.2` of their Table 2 maximum winds (10\ :sup:`-6.0` to
+10\ :sup:`-6.2` with the other latitude means, 10\ :sup:`-5.9` with abs(sin lambda) = 1), 0.3 to 0.5 dex below a wind in GCM units
+(1/(Omega R\ :sub:`p`) = 10\ :sup:`-5.7` s/cm, Omega R\ :sub:`p` = 5.3 km/s); even then a factor of about p\ :sup:`-1/2` stays unexplained.
 
 .. figure:: figures/mhd_drag/beltz_Ufig.png
    :alt: wind implied by the two panels of Beltz et al. 2022 Fig. 1, in the temperature-pressure plane and against pressure
@@ -123,7 +129,7 @@ zero above 0.01 bar and peak at 0.1-1 bar. Its level is about 10\ :sup:`-5.9` of
 
    (a) Each read pixel of Beltz et al. (2022) Fig. 1 in the T-p plane, coloured by U\ :sub:`fig`. (b) U\ :sub:`fig` against pressure
    (median and 16 to 84 % range), U\ :sub:`fig` x Omega R\ :sub:`p` (U read as GCM units), their Table 2 maxima and Fig. 4 zonal-mean
-   winds for 3 G, and the median abs(u\ :sub:`phi`) of our WASP-76b hydro and 30 G runs.
+   winds for 3 G, and the area-weighted median abs(u\ :sub:`phi`) of our WASP-76b hydro and 30 G runs.
 
 The conventional drag time scale
 --------------------------------
