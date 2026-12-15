@@ -49,6 +49,7 @@ with this one.
    mhd_drag
    planets
    prt_postprocessing
+   line_rv_pipeline
    fe3d_vs_prt
    fe3d_vs_gcmcrt
    kelt20b

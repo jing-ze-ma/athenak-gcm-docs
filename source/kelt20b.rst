@@ -44,7 +44,8 @@ signals share the element and the template; only the line depth differs.
 Pipeline
 --------
 
-The synthetic transits use a separate post-processing code, not AthenaK. It reads the binary dumps of the runs.
+The synthetic transits use a separate post-processing code, not AthenaK. It reads the binary dumps of the runs. The chain from dump to
+v\ :sub:`sys`, with flowcharts, is on :doc:`line_rv_pipeline`.
 
 1. **3-D ray tracing.** For each exposure the tidally locked planet is rotated to its orbital phase, and rays are
    cast through the cubed-sphere dump. The line list holds every Kurucz line of the neutral species (Fe, V, Cr,

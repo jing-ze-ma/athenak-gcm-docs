@@ -11,6 +11,8 @@ dumps. Two codes are involved, and they do different jobs:
   calibration. The comparison with De Lia et al. (2026) uses only the templates; the calibration, which yields
   probed pressures, is not part of it.
 
+A step-by-step walk through the whole chain, with flowcharts, is on :doc:`line_rv_pipeline`.
+
 The post-processing code lives outside AthenaK. Its files are named below by their file name. The numbers on
 this page were checked against that code unless they are marked **(unverified)**.
 
