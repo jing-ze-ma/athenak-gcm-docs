@@ -11,6 +11,11 @@ The post-processing code lives outside AthenaK, as on :doc:`prt_postprocessing`.
 name and function. Every statement was checked against that code, its run scripts and its output files, unless it
 is marked **(unverified)**. The flowcharts are made by ``tools/line_rv_flowcharts.py`` in this site's repository.
 
+Each stage also shows its real data product for one example: the KELT-20b 1.0 M\ :sub:`J` hydro run at 130.0
+rotations (dump 00260, commit c3ee3a77c), species Fe, pRT templates. These figures are made by
+``tools/line_rv_dataproducts.py`` from the run's own files: the dump, ``spec_k20h260_Fe_wind_pc6.npz``,
+``template_prt_Fe.npz``, ``ana_k20h260_Fe_wind_pc6{,_weak,_strong}.npz``, ``limb_k20h260.npz`` and the RV table.
+
 The whole chain
 ---------------
 
@@ -107,6 +112,17 @@ is averaged in time.
   mean molecular weight from a table built from AthenaK's ``EOSCompositionModel`` (``comptab.cpp``,
   ``comptab_1x.bin.gz``, X = 0.7381, Y = 0.2485). It is a bilinear lookup in (log rho, log T).
 
+.. figure:: figures/line_rv_pipeline/dp1_model.png
+   :alt: equatorial slice of temperature and line-of-sight velocity against longitude and log p, with the paths of rays that graze the two terminators at 1e-3 and 1e-5 bar
+   :width: 100%
+
+   What the rays see: an equatorial slice of the dump (cells within 1.7 degrees of the equator), (a) temperature
+   and (b) line-of-sight velocity at mid-transit, rotation included, against longitude and pressure. Green: the
+   paths of the rays that graze each terminator at 10\ :sup:`-3` bar (solid) and 10\ :sup:`-5` bar (dashed);
+   above the dash-dotted line (10\ :sup:`-6` bar) the species are removed. Look at: each ray samples a band of
+   longitudes 30-60 degrees wide around its terminator, and on the morning side the 10\ :sup:`-3` bar gas
+   recedes (+11 km/s) while the gas above approaches (-7 km/s at 10\ :sup:`-5` bar).
+
 3. Geometry of each exposure
 ----------------------------
 
@@ -188,6 +204,17 @@ winds. The ray paths are edge-on in the same way.
 absorption ``W`` and the tangent log p of each ray (``ptan``). Its velocities are in the planet rest frame, and
 it has no noise.
 
+.. figure:: figures/line_rv_pipeline/dp2_spectrum.png
+   :alt: excess absorption spectrum of one exposure between 526 and 528 nm at R = 1e6 and after the high-pass and line-spread function, and the strongest line against velocity for the two limbs
+   :width: 100%
+
+   One exposure's spectrum (mid-transit, phase 0) in a 2 nm window: (a) excess absorption at R = 10\ :sup:`6`,
+   (b) after the high-pass and the 3.53 km/s line-spread function (stage 5), dotted: rest wavelengths of the Fe I
+   lines (template peaks). (c) The strongest line, Fe I 527.100 nm (vacuum), against velocity: morning limb,
+   evening limb, their sum, and the processed sum, whose Gaussian centre is at -9.1 km/s. Look at: every line
+   sits blue-ward of its rest wavelength, and the evening limb is bluer than the morning limb. The step at
+   527.02 nm is the +-45 km/s cut of the Lorentz wings of the 527.10 nm line.
+
 5. What is done to mimic the data processing
 --------------------------------------------
 
@@ -198,6 +225,9 @@ telluric correction and no detrending. In ``ana.ccf`` they get only:
   removes the broad continuum shape as the normalisation of real data would.
 - Convolution with a Gaussian of FWHM 3.53 km/s, the MAROON-X line-spread function. The spectra stay on the
   R = 10\ :sup:`6` grid; they are not resampled to MAROON-X pixels.
+
+Panel (b) of the spectrum figure above shows the result: at this resolution the processing changes the lines
+very little.
 
 Not mimicked: SYSREM or PCA detrending (and the signal it removes), photon noise, inverse-variance weighting of
 exposures, exposure smearing (the 29 phases are instants), and RM or telluric residuals.
@@ -216,19 +246,50 @@ exposures, exposure smearing (the 29 phases are instants), and RM or telluric re
   isothermal 2250 K, Saha neutral fraction, g = 1780 cm s\ :sup:`-2` at R\ :sub:`p` = 1.735 R\ :sub:`J`
   (``prtcalib.template_raw``, ``run_calib.py``). ``ana.template`` applies the same hipass and line-spread
   function and clips it at zero. The template files the runs used are ``data_sp/template_prt_<X>.npz`` (env
-  ``DHJ_TMPL`` in ``prtana.sh``). That they equal ``prt/template_raw_<X>.npz`` is **(unverified)**.
+  ``DHJ_TMPL`` in ``prtana.sh``). For Fe, ``template_prt_Fe.npz`` is byte-identical to
+  ``prt/template_raw_Fe.npz`` (same md5); the other species were not compared.
 - **Weak and strong lines** (Fe and Cr). The mask is template > 0.3 max(template), dilated by +-4 FWHM
   (+-14 km/s). The strong template is template x mask, the weak template is template x (1 - mask)
   (``DHJ_TMASK``, ``DHJ_TTHR=0.3``, ``DHJ_TWID=4`` in ``prod.sh`` and ``prtana.sh``; the code defaults 0.1 and +-2
   were not used).
+
+.. figure:: figures/line_rv_pipeline/dp3_template.png
+   :alt: the Fe I pRT template over 480-930 nm with the 0.3 max threshold, and the same 2 nm window as the spectrum with the raw and processed template and the strong-line mask
+   :width: 100%
+
+   The Fe template. (a) The processed template over the whole range, with the 0.3 max threshold. (b) The same
+   window as the spectrum figure: the raw pRT transit depth, the processed template and the strong-line mask
+   (orange). Look at: only the two deepest lines here are strong; over the whole range the mask covers 1.2 % of
+   the pixels but 45 % of the summed template, so the weak template is built from many shallow lines.
+
 - **CCF.** CCF(v) = sum F(lambda) T(lambda/(1 + v/c)) / sum T, over lags of +-200 pixels (+-60 km/s), computed by
   FFT. It is computed for each limb and the two are summed.
+
+.. figure:: figures/line_rv_pipeline/dp4_ccf.png
+   :alt: the cross-correlation function of the mid-transit exposure for the two limbs and their sum, and for the all-line, weak-line and strong-line Fe templates
+   :width: 100%
+
+   The CCF of the mid-transit exposure. (a) All Fe lines: morning limb, evening limb and their sum, in ppm of
+   template-weighted absorption; the sum peaks at -8.14 km/s. (b) The same exposure with the three Fe templates,
+   each normalised to its maximum. Look at: one exposure already gives a single peak blue-shifted by about
+   8 km/s, and the weak and strong templates peak only 0.7 km/s apart.
+
 - **Map.** ``ana.kpvsys`` shifts each exposure's CCF by (K\ :sub:`p0` - K\ :sub:`p`) sin 2 pi phi and sums with
   equal weights. K\ :sub:`p0` = 2 pi a/P sqrt(1 - (b/a)\ :sup:`2`) = 169.3 km/s; K\ :sub:`p` runs over
   K\ :sub:`p0` +- 100 km/s in 1 km/s steps, and v\ :sub:`sys` over +-40 km/s in 0.1 km/s steps. The two exposures
   exactly at T1 and T4 have zero depth and are left out, so 27 exposures enter. Because the spectra are in the
   planet frame, the row K\ :sub:`p` = K\ :sub:`p0` is the planet rest frame and the model systemic velocity is
   zero.
+
+.. figure:: figures/line_rv_pipeline/dp5_ccfmap.png
+   :alt: the CCF of all 29 exposures against orbital phase and velocity, in the planet rest frame and shifted to the stellar rest frame
+   :width: 100%
+
+   The CCFs of all 29 exposures (Fe, all lines). (a) As computed, in the planet rest frame: the trail is vertical
+   at about -8 km/s. (b) The same, shifted by K\ :sub:`p0` sin 2 pi phi to the stellar rest frame, as an observer
+   would see it (dashed: zero wind). Dotted rows: the T1 and T4 exposures, left out of the map. Look at: the
+   K\ :sub:`p` - v\ :sub:`sys` map undoes the tilt of (b); the offset of the trail from the dashed line is the
+   v\ :sub:`sys` that is measured.
 
 7. One velocity per signal
 --------------------------
@@ -249,6 +310,17 @@ Example, KELT-20b hydro at 130 rotations, Fe weak (pRT template): kpm -7.54 km/s
 (``ana_k20h260_Fe_wind_pc6_weak.npz``), g2d -7.52 km/s (``figs/kelt20b_rv_table.txt``). A signal counts as having
 no CCF peak, and is dropped, if abs(v\ :sub:`sys`) > 20 km/s or its vcal log p lies outside -7 to -1
 (``rvload.load``, ``rvcmp.model``, ``fig8.py``).
+
+
+.. figure:: figures/line_rv_pipeline/dp6_kpvsys.png
+   :alt: Kp-v_sys maps of the Fe weak and Fe strong signals with the 2-D Gaussian centre, and the Kp-averaged and Kp0-row CCFs with the fitted v_sys and the observed value
+   :width: 100%
+
+   K\ :sub:`p` - v\ :sub:`sys` maps for Fe weak (a) and Fe strong (b), normalised to their maxima; cross: the
+   2-D Gaussian centre; shaded: the K\ :sub:`p` window of the marginalisation; dotted: K\ :sub:`p0`. (c, d) The
+   map row at K\ :sub:`p0` and the mean over K\ :sub:`p` = 119-219 km/s, with the 2-D fit (RV table), the
+   K\ :sub:`p`-marginalised median and De Lia+26 (orange, 1 sigma). Look at: the model puts both subsets at -7.5
+   and -8.2 km/s, while the observed weak and strong signals are 5.2 km/s apart.
 
 **The sign and the frame.** Model velocities are in the planet rest frame; blue is negative. The observed values
 (De Lia+26 Table 1) are relative to the reference systemic velocity -24.6 +- 0.7 km/s. The Fig. 8 analogue plots
@@ -294,17 +366,17 @@ Every shift and chi\ :sup:`2` in the tables of :doc:`kelt20b` is a row of that f
   included, in 0.1-dex bins of log p, for the morning limb, the evening limb and both together. It also gives the
   rms horizontal wind.
 
-.. figure:: figures/line_rv_pipeline/kelt20b_fig8_hyd130_mhd100_prt.png
-   :alt: probed pressure against wind speed for seven species signals, with the model limb wind curves, for the KELT-20b hydro run and the MHD 100 G run
+.. figure:: figures/line_rv_pipeline/dp7_two_rv.png
+   :alt: the model limb line-of-sight velocity against pressure for both limbs, with the CCF v_sys of each signal at its vcal pressure, and the stacked Fe weak CCF of each limb
    :width: 100%
 
-   Fig. 8 analogue for the KELT-20b 1.0 M\ :sub:`J` hydro run at 130 rotations (dump 00260, left) and the MHD 100 G
-   run at 106 rotations (dump 00197, right); runs at commit c3ee3a77c. Filled symbols: model signals at
-   (-v\ :sub:`sys` from kpm, log p from vcal), pRT templates. Solid line: -<v\ :sub:`LOS`> at the limb (both
-   limbs); dashed: morning and evening; dotted: rms horizontal wind. Squares: De Lia+26 with 3 sigma velocity
-   errors. What to read: a point lies on the solid line only if one CCF peak equals the local limb wind at one
-   pressure. It is near the line for the hydro run, but in neither run does the CCF reproduce the observed spread
-   (``plot/fig8.py``, ``k20/plot_k20.sh``).
+   The two RVs for the hydro run at 130 rotations. (a) Lines: the model limb wind, the area-mean line-of-sight
+   velocity within 15 degrees of the terminator at mid-transit, for both limbs, the morning limb and the evening
+   limb (``limbprof.py``). Points: the CCF v\ :sub:`sys` (2-D fit, RV table) of each signal at its vcal pressure.
+   (b) The Fe weak CCF summed over the 27 exposures at K\ :sub:`p0`, from the morning limb only, the evening limb
+   only and both. Look at: the CCF shift of Fe weak (-7.5 km/s) lies between the two limbs (-5.7 and -8.9 km/s in
+   (b); -6.4 and -9.6 km/s in the limb curves at its log p of -3.85), so a CCF velocity is a blend of both limbs,
+   not the wind at one place.
 
 Known approximations
 --------------------
