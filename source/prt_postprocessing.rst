@@ -118,8 +118,8 @@ Reading the dump and tracing rays
 ``fe3d.one_phase`` computes one exposure:
 
 - **Orbital phase.** At phase phi the observer direction in the planet frame is (cos 2 pi phi, -sin 2 pi phi, 0).
-  The planet is tidally locked, with the substellar point on -x of the mesh. The star centre sits at
-  (a/R\ :sub:`*` sin 2 pi phi, b cos 2 pi phi) on the sky, in stellar radii.
+  The planet is tidally locked, with the substellar point on -x of the mesh. The planet centre sits at
+  (a/R\ :sub:`*` sin 2 pi phi, b cos 2 pi phi) on the sky relative to the star centre, in stellar radii.
 - **Rays.** Rays are cast on a polar grid around the planet: position angles every 2 degrees and two impact
   parameters per radial cell. Rays that miss the stellar disc are skipped. The disc is uniform, since no limb
   darkening was set for KELT-20b.
